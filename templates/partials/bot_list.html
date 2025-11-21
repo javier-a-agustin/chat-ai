@@ -1,0 +1,39 @@
+{% if conversation.bots %}
+    {% for bot in conversation.bots %}
+    {% if not bot.is_router %}
+    <div class="bg-gray-50 rounded-lg p-3 mb-2 border border-gray-200">
+        <div class="flex items-start justify-between">
+            <div class="flex items-center gap-2 flex-1">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-bold">
+                    {{ bot.name[0] }}
+                </div>
+                <div class="flex-1">
+                    <div class="font-semibold text-gray-800">{{ bot.name }}</div>
+                    <div class="text-xs text-gray-500">{{ bot.model }}</div>
+                </div>
+            </div>
+            <button
+                hx-delete="/conversations/{{ conversation.id }}/bots/{{ bot.id }}"
+                hx-target="#bot-list"
+                hx-swap="innerHTML"
+                hx-confirm="Remove this bot from the conversation?"
+                class="text-red-500 hover:text-red-700 p-1"
+                title="Remove bot"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="mt-2 text-xs text-gray-600 line-clamp-2">
+            {{ bot.system_prompt }}
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+{% else %}
+    <div class="text-center text-gray-400 py-8">
+        <p>No bots in this conversation</p>
+        <p class="text-sm mt-2">Click "Add Bot" to get started</p>
+    </div>
+{% endif %}

@@ -1,0 +1,30 @@
+Guthrie AI Take-Home Assignment
+Objective:
+Build a chatroom where multiple AI bots (LLMs) can participate, each with a distinct role (EmailBot, CodeBot, AccountingBot, JokeBot).  A hidden “RouterBot” should inspect each message and decide which bot should respond.
+Requirements
+Create a GitHub repo to store your codebase.
+Use docker compose to allow creation of the application in a container.
+Use environment variables to store information, such as configuration and API keys.
+Provide a readme.md to provide instructions on running the project.
+Use primarily Flask, HTMX, and a database of your choice (SQLite preferred).
+Time to complete this simple project should be roughly 2-4 hours.
+Please return a link to your GitHub repo within 24 hours of receiving this assignment.
+UI
+A chatroom interface that includes
+A message display area.
+Input for sending new messages.
+A visible list of bots and active conversations/channels.
+Buttons or controls for
+Adding/removing bots to a conversation.
+Creating new bots by defining a name and system prompt.
+Changing a bot model 
+Allow a user to change the model used for the bot via dropdown boxes.
+Backend
+POST /message route to handle new user messages.
+GET /messages route to restore state.
+Route or service for sending messages to the selected bot (mock or real LLM API).
+Database tables for:
+Conversations
+Messages
+Bots (with role/system prompt)
+Use Ollama for producing AI responses, you may use very simple models with low system requirements, as the responses accuracy is not going to be considered success in the assignment.

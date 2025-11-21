@@ -1,0 +1,28 @@
+<div class="mb-4 flex {% if message.is_bot %}justify-start{% else %}justify-end{% endif %}">
+    <div class="max-w-lg">
+        {% if message.is_bot %}
+        <!-- Bot Message -->
+        <div class="flex items-start gap-2">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                {{ message.bot_name[0] if message.bot_name else 'B' }}
+            </div>
+            <div>
+                <div class="text-xs text-gray-600 mb-1">{{ message.bot_name }}</div>
+                <div class="bg-white border border-gray-200 rounded-lg rounded-tl-none px-4 py-3 shadow-sm">
+                    <p class="text-gray-800">{{ message.content }}</p>
+                </div>
+                <div class="text-xs text-gray-400 mt-1">{{ message.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+            </div>
+        </div>
+        {% else %}
+        <!-- User Message -->
+        <div class="flex flex-col items-end">
+            <div class="text-xs text-gray-600 mb-1">You</div>
+            <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg rounded-tr-none px-4 py-3 shadow-sm">
+                <p class="text-white">{{ message.content }}</p>
+            </div>
+            <div class="text-xs text-gray-400 mt-1">{{ message.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+        </div>
+        {% endif %}
+    </div>
+</div>

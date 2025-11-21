@@ -1,0 +1,34 @@
+[flake8]
+# Maximum line length (Black's default)
+max-line-length = 88
+
+# Exclude directories
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    env,
+    ENV,
+    .eggs,
+    *.egg,
+    build,
+    dist,
+    instance,
+    .pytest_cache,
+    .tox
+
+# Ignore specific errors for Black compatibility
+# E203: whitespace before ':' (Black formats this way)
+# W503: line break before binary operator (Black's style)
+ignore = E203, W503
+
+# Maximum complexity
+max-complexity = 10
+
+# Docstring conventions (Google style)
+docstring-convention = google
+
+# Per-file ignores
+per-file-ignores =
+    __init__.py:F401

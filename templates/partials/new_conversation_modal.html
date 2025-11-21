@@ -1,0 +1,44 @@
+<!-- New Conversation Modal -->
+<div id="new-conversation-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 w-96">
+        <h3 class="text-xl font-bold mb-4">Create New Conversation</h3>
+        <form
+            hx-post="/conversations"
+            hx-target="#conversation-list"
+            hx-swap="innerHTML"
+            _="on htmx:afterRequest
+               if event.detail.successful
+                   add .hidden to #new-conversation-modal
+                   then set #conversation-name.value to ''
+               end"
+            class="space-y-4"
+        >
+            <div>
+                <label class="block text-sm font-semibold mb-1">Conversation Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    id="conversation-name"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="e.g., Project Discussion"
+                    required
+                />
+            </div>
+            <div class="flex gap-2">
+                <button
+                    type="submit"
+                    class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+                >
+                    Create
+                </button>
+                <button
+                    type="button"
+                    _="on click add .hidden to #new-conversation-modal then set #conversation-name.value to ''"
+                    class="flex-1 bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400"
+                >
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

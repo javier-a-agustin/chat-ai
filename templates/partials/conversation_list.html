@@ -1,0 +1,23 @@
+{% for conv in conversations %}
+<button
+    id="conv-{{ conv.id }}"
+    data-conversation-id="{{ conv.id }}"
+    hx-get="/conversations/{{ conv.id }}/view"
+    hx-target="#conversation-view-container"
+    hx-swap="innerHTML"
+    _="on htmx:afterRequest
+       repeat for convButton in <[id^='conv-']/>
+           remove .bg-blue-100 from convButton
+           add .bg-gray-50 to convButton
+       end
+       then remove .bg-gray-50 from me
+       then add .bg-blue-100 to me
+       then set window.currentConversationId to {{ conv.id }}
+       then call htmx.ajax('GET', '/conversations/{{ conv.id }}/bots', {target: '#bot-list'})"
+    hx-trigger="click"
+    class="w-full text-left p-3 rounded-lg mb-2 hover:bg-blue-50 transition-colors {% if loop.first %}bg-blue-100{% else %}bg-gray-50{% endif %}"
+>
+    <div class="font-semibold text-gray-800">{{ conv.name }}</div>
+    <div class="text-xs text-gray-500">{{ conv.bot_count }} bots</div>
+</button>
+{% endfor %}

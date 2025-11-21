@@ -1,0 +1,26 @@
+<!-- Add Bot Modal -->
+<div id="add-bot-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 w-96">
+        <h3 class="text-xl font-bold mb-4">Add Bot to Conversation</h3>
+        <div class="space-y-2 max-h-64 overflow-y-auto">
+            {% for bot in bots %}
+            <button
+                class="w-full text-left p-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors"
+                _="on click
+                   set convId to window.currentConversationId
+                   call htmx.ajax('POST', '/conversations/' + convId + '/bots/{{ bot.id }}', {target: '#bot-list'})
+                   then add .hidden to #add-bot-modal"
+            >
+                <div class="font-semibold">{{ bot.name }}</div>
+                <div class="text-xs text-gray-600">{{ bot.model }}</div>
+            </button>
+            {% endfor %}
+        </div>
+        <button
+            _="on click add .hidden to #add-bot-modal"
+            class="mt-4 w-full bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400"
+        >
+            Cancel
+        </button>
+    </div>
+</div>

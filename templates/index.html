@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Multi-Bot Chatroom{% endblock %}
+
+{% block content %}
+<div class="flex h-screen">
+    <!-- Sidebar: Conversations -->
+    <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+        <div class="p-4 border-b border-gray-200">
+            <h2 class="text-xl font-bold text-gray-800">Conversations</h2>
+        </div>
+
+        <div id="conversation-list" class="flex-1 overflow-y-auto p-2">
+            {% include 'partials/conversation_list.html' %}
+        </div>
+
+        <div class="p-3 border-t border-gray-200">
+            <button
+                _="on click remove .hidden from #new-conversation-modal"
+                class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+                + New Conversation
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="flex-1 flex flex-col">
+        <!-- Chat Header -->
+        <div class="bg-white border-b border-gray-200 p-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">AI Multi-Bot Chatroom</h1>
+                <p class="text-sm text-gray-600">Chat with specialized AI assistants</p>
+            </div>
+        </div>
+
+        <!-- Conversation View Container (Messages + Form) -->
+        <div
+            id="conversation-view-container"
+            class="flex-1 flex flex-col overflow-hidden"
+            hx-get="/conversations/{{ conversations[0].id if conversations else 1 }}/view"
+            hx-trigger="load"
+            hx-swap="innerHTML"
+        >
+            <div class="flex items-center justify-center h-full text-gray-400">
+                <p>Loading conversation...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Sidebar: Bot Management -->
+    <div class="w-80 bg-white border-l border-gray-200 flex flex-col">
+        <div class="p-4 border-b border-gray-200">
+            <h2 class="text-xl font-bold text-gray-800">Active Bots</h2>
+        </div>
+
+        <!-- Active Bots List -->
+        <div
+            id="bot-list"
+            class="flex-1 overflow-y-auto p-3"
+            hx-get="/conversations/{{ conversations[0].id if conversations else 1 }}/bots"
+            hx-trigger="load"
+            hx-swap="innerHTML"
+        >
+            <div class="text-gray-400 text-center">Loading bots...</div>
+        </div>
+
+        <!-- Bot Actions -->
+        <div class="p-3 border-t border-gray-200 space-y-2">
+            <button
+                _="on click remove .hidden from #add-bot-modal"
+                class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors"
+            >
+                + Add Bot
+            </button>
+            <button
+                _="on click remove .hidden from #create-bot-modal"
+                class="w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors"
+            >
+                Create Custom Bot
+            </button>
+        </div>
+    </div>
+</div>
+
+{% include 'partials/add_bot_modal.html' %}
+{% include 'partials/create_bot_modal.html' %}
+{% include 'partials/new_conversation_modal.html' %}
+
+<script>
+    // Track current conversation ID (updated by Hyperscript in conversation buttons)
+    window.currentConversationId = {{ conversations[0].id if conversations else 1 }};
+
+    // Typing animation for "thinking..." that loops continuously
+    function typeThinking() {
+        const thinkingText = document.getElementById('thinking-text');
+        const word = 'thinking';
+        let index = 0;
+        thinkingText.textContent = '';
+
+        const interval = setInterval(() => {
+            if (index < word.length) {
+                thinkingText.textContent += word[index];
+                index++;
+            } else {
+                index = 0;
+                thinkingText.textContent = '';
+            }
+        }, 200);
+
+        return interval;
+    }
+
+    let thinkingInterval = null;
+</script>
+{% endblock %}
